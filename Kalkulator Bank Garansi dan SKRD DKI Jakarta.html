@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Perhitungan Bank Garansi & SKRD</title>
+    <!-- Tailwind CSS CDN untuk styling yang responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .container-app {
+            max-width: 900px;
+        }
+        .shadow-custom {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+
+<div class="container-app bg-white rounded-xl shadow-custom p-8 md:p-12 w-full">
+    <!-- Navigasi Halaman -->
+    <div class="flex justify-center gap-4 mb-8">
+        <button id="navBankGaransi" class="px-6 py-3 rounded-lg font-semibold text-white bg-blue-600 hover:bg-blue-700 transition duration-300 ease-in-out">Bank Garansi</button>
+        <button id="navSkrd" class="px-6 py-3 rounded-lg font-semibold text-gray-700 bg-gray-200 hover:bg-gray-300 transition duration-300 ease-in-out">SKRD Retribusi</button>
+    </div>
+
+    <!-- Halaman 1: Kalkulator Bank Garansi -->
+    <div id="pageBankGaransi">
+        <h1 class="text-3xl md:text-4xl font-extrabold text-center text-gray-800 mb-6">Kalkulator Bank Garansi Utilitas</h1>
+        <p class="text-center text-gray-600 mb-8">
+            Silakan masukkan nilai yang relevan untuk menghitung perkiraan biaya Jaminan Pemeliharaan dan Jaminan Pelaksanaan.
+        </p>
+
+        <!-- Bagian Form Input RAB -->
+        <div class="mb-8">
+            <label for="rabInput" class="block text-gray-700 font-semibold mb-2">RAB Pekerjaan (Rp)</label>
+            <input type="number" id="rabInput" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200" placeholder="Contoh: 100000000">
+        </div>
+
+        <!-- Bagian Input Total Panjang untuk setiap jenis pekerjaan -->
+        <div class="mb-8">
+            <h2 class="text-xl md:text-2xl font-bold text-gray-800 mb-4 text-center">Total Panjang Pekerjaan (m)</h2>
+            <p class="text-sm text-center text-gray-500 mb-6">Isi panjang pekerjaan untuk setiap jenis yang relevan. Kosongkan jika tidak ada.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="input-group">
+                    <label for="panjang-diatasTanah" class="block text-gray-700 mb-2">Diatas Tanah</label>
+                    <input type="number" id="panjang-diatasTanah" data-harga="659280" data-nama="Diatas Tanah" class="panjang-input w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div class="input-group">
+                    <label for="panjang-hotmixI" class="block text-gray-700 mb-2">Hotmix Tipe I</label>
+                    <input type="number" id="panjang-hotmixI" data-harga="1077834" data-nama="Hotmix Tipe I" class="panjang-input w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div class="input-group">
+                    <label for="panjang-hotmixII" class="block text-gray-700 mb-2">Hotmix Tipe II</label>
+                    <input type="number" id="panjang-hotmixII" data-harga="1576103" data-nama="Hotmix Tipe II" class="panjang-input w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div class="input-group">
+                    <label for="panjang-jalanBeton" class="block text-gray-700 mb-2">Jalan Beton</label>
+                    <input type="number" id="panjang-jalanBeton" data-harga="1336163" data-nama="Jalan Beton" class="panjang-input w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div class="input-group">
+                    <label for="panjang-pavingBlock" class="block text-gray-700 mb-2">Paving Block</label>
+                    <input type="number" id="panjang-pavingBlock" data-harga="1403840" data-nama="Paving Block" class="panjang-input w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div class="input-group">
+                    <label for="panjang-trotoarGranit" class="block text-gray-700 mb-2">Trotoar Batu Alam Granit</label>
+                    <input type="number" id="panjang-trotoarGranit" data-harga="2627100" data-nama="Trotoar Batu Alam Granit" class="panjang-input w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div class="input-group">
+                    <label for="panjang-trotoarStamp" class="block text-gray-700 mb-2">Trotoar Stamp Concrete</label>
+                    <input type="number" id="panjang-trotoarStamp" data-harga="2341580" data-nama="Trotoar Stamp Concrete" class="panjang-input w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div class="input-group">
+                    <label for="panjang-trotoarHardener" class="block text-gray-700 mb-2">Trotoar Floor Hardener</label>
+                    <input type="number" id="panjang-trotoarHardener" data-harga="1812551" data-nama="Trotoar Floor Hardener" class="panjang-input w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+            </div>
+        </div>
+
+        <!-- Tombol Hitung -->
+        <button id="calculateBankGaransi" class="w-full bg-blue-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-blue-700 transition duration-300 ease-in-out transform hover:scale-105 shadow-lg">
+            Hitung Bank Garansi
+        </button>
+
+        <!-- Bagian Hasil Perhitungan -->
+        <div id="resultBankGaransi" class="mt-8 hidden">
+            <h2 class="text-xl md:text-2xl font-bold text-gray-800 mb-4 text-center">Hasil Perhitungan Bank Garansi</h2>
+            <div class="bg-gray-50 p-6 rounded-lg shadow-inner">
+                <div class="flex flex-col md:flex-row justify-between items-center mb-4">
+                    <span class="text-lg font-semibold text-gray-700 mb-2 md:mb-0">Jaminan Pemeliharaan (5% dari RAB):</span>
+                    <span id="jaminanPemeliharaanResult" class="text-2xl font-extrabold text-green-600">Rp 0</span>
+                </div>
+                <div class="mt-4 pt-4 border-t border-gray-300">
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">Rincian Jaminan Pelaksanaan:</h3>
+                    <div id="jaminanPelaksanaanRincian" class="space-y-2">
+                        <!-- Rincian akan di-generate di sini oleh JavaScript -->
+                    </div>
+                </div>
+                <div class="mt-4 pt-4 border-t border-gray-300 flex flex-col md:flex-row justify-between items-center">
+                    <span class="text-lg font-semibold text-gray-700 mb-2 md:mb-0">Total Jaminan Pelaksanaan:</span>
+                    <span id="jaminanPelaksanaanTotalResult" class="text-2xl font-extrabold text-green-600">Rp 0</span>
+                </div>
+                <div class="mt-4 pt-4 border-t border-gray-300 flex flex-col md:flex-row justify-between items-center">
+                    <span class="text-lg font-semibold text-gray-700 mb-2 md:mb-0">Total Keseluruhan:</span>
+                    <span id="totalKeseluruhanResult" class="text-2xl font-extrabold text-blue-600">Rp 0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Halaman 2: Kalkulator SKRD Retribusi Utilitas -->
+    <div id="pageSkrd" class="hidden">
+        <h1 class="text-3xl md:text-4xl font-extrabold text-center text-gray-800 mb-6">Kalkulator SKRD Retribusi Utilitas</h1>
+        <p class="text-center text-gray-600 mb-8">
+            Silakan masukkan nilai yang diperlukan untuk menghitung retribusi SKRD.
+        </p>
+
+        <!-- Bagian Input SKRD -->
+        <div class="mb-8 space-y-6">
+            <div>
+                <label for="panjangSkrdInput" class="block text-gray-700 font-semibold mb-2">Total Panjang (m)</label>
+                <input type="number" id="panjangSkrdInput" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200" placeholder="Contoh: 100">
+            </div>
+            <div>
+                <label for="bakKontrolInput" class="block text-gray-700 font-semibold mb-2">Jumlah Bak Kontrol/HH/MH</label>
+                <input type="number" id="bakKontrolInput" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200" placeholder="Contoh: 5">
+            </div>
+            <div>
+                <label class="block text-gray-700 font-semibold mb-2">Ukuran IPPBU (m³)</label>
+                <div class="grid grid-cols-3 gap-4">
+                    <input type="number" id="lebarIppbuInput" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200" placeholder="Lebar (m)">
+                    <input type="number" id="panjangIppbuInput" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200" placeholder="Panjang (m)">
+                    <input type="number" id="tinggiIppbuInput" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200" placeholder="Tinggi (m)">
+                </div>
+            </div>
+        </div>
+
+        <!-- Tombol Hitung SKRD -->
+        <button id="calculateSkrd" class="w-full bg-blue-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-blue-700 transition duration-300 ease-in-out transform hover:scale-105 shadow-lg">
+            Hitung SKRD
+        </button>
+
+        <!-- Bagian Hasil Perhitungan SKRD -->
+        <div id="resultSkrd" class="mt-8 hidden">
+            <h2 class="text-xl md:text-2xl font-bold text-gray-800 mb-4 text-center">Hasil Perhitungan SKRD</h2>
+            <div class="bg-gray-50 p-6 rounded-lg shadow-inner">
+                <div class="flex flex-col md:flex-row justify-between items-center mb-4">
+                    <span class="text-lg font-semibold text-gray-700 mb-2 md:mb-0">Total Retribusi:</span>
+                    <span id="totalRetribusiResult" class="text-2xl font-extrabold text-green-600">Rp 0</span>
+                </div>
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <span class="text-lg font-semibold text-gray-700 mb-2 md:mb-0">Biaya IPPBU:</span>
+                    <span id="biayaIppbuResult" class="text-2xl font-extrabold text-green-600">Rp 0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bagian Penjelasan Rumus dan Catatan -->
+    <div id="footerBankGaransi" class="mt-8 pt-8 border-t border-gray-300 text-center">
+        <h2 class="text-xl md:text-2xl font-bold text-gray-800 mb-4">Penjelasan Perhitungan & Catatan</h2>
+        <div class="bg-gray-50 p-6 rounded-lg shadow-inner text-gray-700 text-left mb-4">
+            <p class="mb-4">
+                <span class="font-bold">Jaminan Pemeliharaan</span> adalah 5% dari total RAB Pekerjaan.
+            </p>
+            <p class="mb-4">
+                <span class="font-bold">Jaminan Pelaksanaan</span> dihitung sebagai jumlah dari setiap jenis pekerjaan.
+                <br>
+                Rumusnya adalah:
+                <br>
+                <code>(Total Panjang / 20) x 1,5 x Harga Perbaikan</code>
+            </p>
+            <p class="text-sm italic mt-4 pt-4 border-t border-gray-300 text-gray-500">
+                * Dasar perhitungan Bank Garansi berdasarkan **Surat Edaran No. 10/SE/2023** Tentang Spesifikasi Teknis Pengembalian Kondisi Galian Utilitas.
+            </p>
+            <p class="text-sm italic mt-4 pt-2 text-gray-500">
+                * Copyright <a href="https://instagram.com/btngp" target="_blank" class="hover:text-blue-500 underline">@btngp</a>
+            </p>
+        </div>
+    </div>
+    
+    <div id="footerSkrd" class="mt-8 pt-8 border-t border-gray-300 text-center hidden">
+        <h2 class="text-xl md:text-2xl font-bold text-gray-800 mb-4">Penjelasan Perhitungan & Catatan</h2>
+        <div class="bg-gray-50 p-6 rounded-lg shadow-inner text-gray-700 text-left">
+            <p class="mb-4">
+                <span class="font-bold">Perhitungan SKRD Retribusi Utilitas:</span>
+            </p>
+            <p class="mb-2">
+                <span class="font-bold">Total Retribusi:</span>
+                <br>
+                <code>Total Panjang x 10.000</code>
+            </p>
+            <p>
+                <span class="font-bold">Biaya IPPBU (Bak Kontrol/HH/MH):</span>
+                <br>
+                <code>Total Bak Kontrol x Ukuran (Lebar x Panjang x Tinggi) x 400.000</code>
+                <br>
+                <span class="text-sm italic text-gray-500">Contoh Volume: 1 m × 1 m × 1,5 m = 1,5 m³</span>
+            </p>
+            <p class="text-sm italic mt-4 pt-4 border-t border-gray-300 text-gray-500">
+                * Copyright <a href="https://instagram.com/btngp" target="_blank" class="hover:text-blue-500 underline">@btngp</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Memastikan DOM sepenuhnya dimuat sebelum menjalankan skrip
+    document.addEventListener('DOMContentLoaded', () => {
+        // Elemen Halaman
+        const pageBankGaransi = document.getElementById('pageBankGaransi');
+        const pageSkrd = document.getElementById('pageSkrd');
+        const navBankGaransi = document.getElementById('navBankGaransi');
+        const navSkrd = document.getElementById('navSkrd');
+        const footerBankGaransi = document.getElementById('footerBankGaransi');
+        const footerSkrd = document.getElementById('footerSkrd');
+
+        // Fungsi untuk mengelola tampilan halaman
+        const showPage = (pageId) => {
+            if (pageId === 'bankGaransi') {
+                pageBankGaransi.classList.remove('hidden');
+                pageSkrd.classList.add('hidden');
+                navBankGaransi.classList.add('bg-blue-600', 'text-white');
+                navBankGaransi.classList.remove('bg-gray-200', 'text-gray-700');
+                navSkrd.classList.remove('bg-blue-600', 'text-white');
+                navSkrd.classList.add('bg-gray-200', 'text-gray-700');
+                footerBankGaransi.classList.remove('hidden');
+                footerSkrd.classList.add('hidden');
+            } else {
+                pageSkrd.classList.remove('hidden');
+                pageBankGaransi.classList.add('hidden');
+                navSkrd.classList.add('bg-blue-600', 'text-white');
+                navSkrd.classList.remove('bg-gray-200', 'text-gray-700');
+                navBankGaransi.classList.remove('bg-blue-600', 'text-white');
+                navBankGaransi.classList.add('bg-gray-200', 'text-gray-700');
+                footerSkrd.classList.remove('hidden');
+                footerBankGaransi.classList.add('hidden');
+            }
+        };
+
+        // Event listener untuk navigasi
+        navBankGaransi.addEventListener('click', () => showPage('bankGaransi'));
+        navSkrd.addEventListener('click', () => showPage('skrd'));
+
+        // ==========================================================
+        // Logika Kalkulator Bank Garansi
+        // ==========================================================
+        const rabInput = document.getElementById('rabInput');
+        const calculateBankGaransiBtn = document.getElementById('calculateBankGaransi');
+        const resultBankGaransi = document.getElementById('resultBankGaransi');
+        const jaminanPemeliharaanResult = document.getElementById('jaminanPemeliharaanResult');
+        const jaminanPelaksanaanRincian = document.getElementById('jaminanPelaksanaanRincian');
+        const jaminanPelaksanaanTotalResult = document.getElementById('jaminanPelaksanaanTotalResult');
+        const totalKeseluruhanResult = document.getElementById('totalKeseluruhanResult');
+        const panjangInputs = document.querySelectorAll('.panjang-input');
+
+        const formatRupiah = (number) => {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(number);
+        };
+
+        calculateBankGaransiBtn.addEventListener('click', () => {
+            const rabValue = parseFloat(rabInput.value) || 0;
+
+            if (rabValue === 0) {
+                alert('Mohon masukkan nilai RAB Pekerjaan.');
+                resultBankGaransi.classList.add('hidden');
+                return;
+            }
+
+            const jaminanPemeliharaan = rabValue * 0.05;
+            let jaminanPelaksanaanTotal = 0;
+            let hasPanjangInput = false;
+            jaminanPelaksanaanRincian.innerHTML = '';
+
+            panjangInputs.forEach(input => {
+                const panjangValue = parseFloat(input.value) || 0;
+                const hargaPerbaikanValue = parseFloat(input.getAttribute('data-harga')) || 0;
+                const namaPekerjaan = input.getAttribute('data-nama');
+
+                if (panjangValue > 0) {
+                    hasPanjangInput = true;
+                    const jaminanPerJenis = (panjangValue / 20) * 1.5 * hargaPerbaikanValue;
+                    jaminanPelaksanaanTotal += jaminanPerJenis;
+
+                    const detailElement = document.createElement('div');
+                    detailElement.className = 'flex justify-between items-center text-sm text-gray-600';
+                    detailElement.innerHTML = `
+                        <span>- ${namaPekerjaan}:</span>
+                        <span class="font-bold">${formatRupiah(jaminanPerJenis)}</span>
+                    `;
+                    jaminanPelaksanaanRincian.appendChild(detailElement);
+                }
+            });
+
+            if (!hasPanjangInput) {
+                 alert('Mohon masukkan setidaknya satu nilai untuk Total Panjang Pekerjaan.');
+                 resultBankGaransi.classList.add('hidden');
+                 return;
+            }
+
+            const totalKeseluruhan = jaminanPemeliharaan + jaminanPelaksanaanTotal;
+
+            jaminanPemeliharaanResult.textContent = formatRupiah(jaminanPemeliharaan);
+            jaminanPelaksanaanTotalResult.textContent = formatRupiah(jaminanPelaksanaanTotal);
+            totalKeseluruhanResult.textContent = formatRupiah(totalKeseluruhan);
+
+            resultBankGaransi.classList.remove('hidden');
+        });
+
+        // ==========================================================
+        // Logika Kalkulator SKRD
+        // ==========================================================
+        const panjangSkrdInput = document.getElementById('panjangSkrdInput');
+        const bakKontrolInput = document.getElementById('bakKontrolInput');
+        const lebarIppbuInput = document.getElementById('lebarIppbuInput');
+        const panjangIppbuInput = document.getElementById('panjangIppbuInput');
+        const tinggiIppbuInput = document.getElementById('tinggiIppbuInput');
+        const calculateSkrdBtn = document.getElementById('calculateSkrd');
+        const resultSkrd = document.getElementById('resultSkrd');
+        const totalRetribusiResult = document.getElementById('totalRetribusiResult');
+        const biayaIppbuResult = document.getElementById('biayaIppbuResult');
+        
+        calculateSkrdBtn.addEventListener('click', () => {
+            const panjangSkrdValue = parseFloat(panjangSkrdInput.value) || 0;
+            const bakKontrolValue = parseFloat(bakKontrolInput.value) || 0;
+            const lebarValue = parseFloat(lebarIppbuInput.value) || 0;
+            const panjangValue = parseFloat(panjangIppbuInput.value) || 0;
+            const tinggiValue = parseFloat(tinggiIppbuInput.value) || 0;
+
+            if (panjangSkrdValue === 0 && (bakKontrolValue === 0 || lebarValue === 0 || panjangValue === 0 || tinggiValue === 0)) {
+                alert('Mohon masukkan setidaknya nilai untuk Total Panjang atau Biaya IPPBU.');
+                resultSkrd.classList.add('hidden');
+                return;
+            }
+
+            const totalRetribusi = panjangSkrdValue * 10000;
+            const volumeIppbu = lebarValue * panjangValue * tinggiValue;
+            const biayaIppbu = bakKontrolValue * volumeIppbu * 400000;
+
+            totalRetribusiResult.textContent = formatRupiah(totalRetribusi);
+            biayaIppbuResult.textContent = formatRupiah(biayaIppbu);
+
+            resultSkrd.classList.remove('hidden');
+        });
+    });
+</script>
+
+</body>
+</html>
